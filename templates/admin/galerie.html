@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 3rem;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <div>
+        <span class="admin-badge">Panou de Administrare</span>
+        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Gestionare Albume & Galerie Foto</h1>
+      </div>
+      <div>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-white btn-sm">← Înapoi la Dashboard</a>
+      </div>
+    </div>
+
+    <!-- ADMIN SUBNAV -->
+    <div class="admin-nav" style="margin-bottom: 2.5rem;">
+      <a href="{{ url_for('admin_dashboard') }}" class="admin-nav-item">📊 Prezentare Generală</a>
+      <a href="{{ url_for('admin_continut') }}" class="admin-nav-item">📝 Conținut & Contact</a>
+      <a href="{{ url_for('admin_sportivi') }}" class="admin-nav-item">🥊 Sportivi</a>
+      <a href="{{ url_for('admin_antrenori') }}" class="admin-nav-item">🥋 Antrenori</a>
+      <a href="{{ url_for('admin_galerie') }}" class="admin-nav-item active">📸 Galerie Foto</a>
+    </div>
+
+    <div class="grid-2" style="align-items: start; gap: 2.5rem; margin-bottom: 3.5rem;">
+      <!-- CREATE NEW ALBUM -->
+      <div class="card card-red">
+        <h3 style="font-size: 1.6rem; margin-bottom: 1.2rem; color: var(--gold);">📁 Creează Album Nou / Competiție</h3>
+        <p style="color: var(--text-smoke); font-size: 0.9rem; margin-bottom: 1.5rem;">
+          Organizează fotografiile pe evenimente (ex: Cupa Europeană 2026, Campionatul Național, Examen de Centură, Antrenamente).
+        </p>
+
+        <form method="POST" action="{{ url_for('admin_galerie') }}">
+          <input type="hidden" name="action" value="create_album">
+
+          <div class="form-group">
+            <label for="title">Titlu Eveniment / Competiție</label>
+            <input type="text" id="title" name="title" class="form-control" placeholder="ex: Campionatul Național de Kempo 2026" required>
+          </div>
+
+          <div class="form-group">
+            <label for="date">Dată / Perioadă</label>
+            <input type="text" id="date" name="date" class="form-control" placeholder="ex: Octombrie 2026 sau 15-18 Mai" required>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Descriere Scurtă</label>
+            <textarea id="description" name="description" class="form-control" rows="2" placeholder="Rezultate, medalii sau contextul pozelor..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Creează Albumul
+          </button>
+        </form>
+      </div>
+
+      <!-- UPLOAD PHOTOS TO ALBUM -->
+      <div class="card" style="border: 1px solid var(--border-gold);">
+        <h3 style="font-size: 1.6rem; margin-bottom: 1.2rem; color: var(--gold);">📤 Încarcă Poze în Album</h3>
+        <p style="color: var(--text-smoke); font-size: 0.9rem; margin-bottom: 1.5rem;">
+          Selectează albumul și alege una sau mai multe fotografii simultan.
+        </p>
+
+        {% if albums %}
+        <form method="POST" action="{{ url_for('admin_galerie') }}" enctype="multipart/form-data">
+          <input type="hidden" name="action" value="upload_photos">
+
+          <div class="form-group">
+            <label for="album_id">Alege Albumul Destinație</label>
+            <select id="album_id" name="album_id" class="form-control" required>
+              {% for a in albums %}
+              <option value="{{ a.id }}">{{ a.title }} ({{ a.date }})</option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="photos">Selectează Fotografii (Poți alege mai multe)</label>
+            <input type="file" id="photos" name="photos" class="form-control" multiple accept="image/*" required>
+          </div>
+
+          <div class="form-group">
+            <label for="caption">Descriere / Legendă Fotografii (opțional)</label>
+            <input type="text" id="caption" name="caption" class="form-control" placeholder="ex: Festivitate premiere, Meci semifinală">
+          </div>
+
+          <button type="submit" class="btn btn-whatsapp" style="width: 100%;">
+            Încarcă Fotografiile
+          </button>
+        </form>
+        {% else %}
+        <p style="color: var(--red-ember);">Trebuie să creezi mai întâi un album din stânga pentru a putea încărca fotografii.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- EXISTING ALBUMS AND PHOTOS -->
+    <div>
+      <h2 style="font-size: 2.2rem; margin-bottom: 2rem;">Albume & Fotografii Existente</h2>
+
+      <div style="display: flex; flex-direction: column; gap: 3rem;">
+        {% for a in albums %}
+        <div class="card" style="border: 1px solid var(--border-subtle); padding: 2rem;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <span class="section-eyebrow" style="color: var(--gold); margin-bottom: 0.3rem;">{{ a.date }}</span>
+              <h3 style="font-size: 1.8rem; color: var(--text-bone);">{{ a.title }}</h3>
+              <p style="color: var(--text-smoke); font-size: 0.95rem;">{{ a.description }}</p>
+              <span style="font-size: 0.8rem; color: var(--red-ember); font-weight: 700; margin-top: 0.4rem; display: inline-block;">
+                {{ a.photos|length }} fotografii în acest album
+              </span>
+            </div>
+
+            <form method="POST" action="{{ url_for('admin_galerie') }}" onsubmit="return confirm('Ești sigur că vrei să ștergi întregul album «{{ a.title }}»?');">
+              <input type="hidden" name="action" value="delete_album">
+              <input type="hidden" name="album_id" value="{{ a.id }}">
+              <button type="submit" class="btn btn-outline-white btn-sm" style="color: #ff5549; border-color: rgba(255,85,73,0.3);">
+                🗑️ Șterge Tot Albumul
+              </button>
+            </form>
+          </div>
+
+          <!-- PHOTOS IN THIS ALBUM -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem;">
+            {% for p in a.photos %}
+            <div style="position: relative; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border-subtle); background: #161616;">
+              <img src="{{ p.url }}" alt="{{ p.caption }}" style="width: 100%; height: 130px; object-fit: cover;">
+              <div style="padding: 0.6rem; font-size: 0.75rem; color: var(--text-smoke); text-overflow: ellipsis; white-space: nowrap; overflow: hidden;">
+                {{ p.caption or 'Fără descriere' }}
+              </div>
+              <form method="POST" action="{{ url_for('admin_galerie') }}" style="position: absolute; top: 6px; right: 6px;" onsubmit="return confirm('Ștergi această fotografie?');">
+                <input type="hidden" name="action" value="delete_photo">
+                <input type="hidden" name="album_id" value="{{ a.id }}">
+                <input type="hidden" name="photo_url" value="{{ p.url }}">
+                <button type="submit" style="background: rgba(0,0,0,0.8); color: #ff5549; border: 1px solid #ff5549; border-radius: 3px; cursor: pointer; padding: 2px 6px; font-size: 0.7rem;" title="Șterge poza">
+                  ✕
+                </button>
+              </form>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

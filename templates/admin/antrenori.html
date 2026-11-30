@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 3rem;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <div>
+        <span class="admin-badge">Panou de Administrare</span>
+        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Gestionare Antrenori & Sensei</h1>
+      </div>
+      <div>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-white btn-sm">← Înapoi la Dashboard</a>
+      </div>
+    </div>
+
+    <!-- ADMIN SUBNAV -->
+    <div class="admin-nav" style="margin-bottom: 2.5rem;">
+      <a href="{{ url_for('admin_dashboard') }}" class="admin-nav-item">📊 Prezentare Generală</a>
+      <a href="{{ url_for('admin_continut') }}" class="admin-nav-item">📝 Conținut & Contact</a>
+      <a href="{{ url_for('admin_sportivi') }}" class="admin-nav-item">🥊 Sportivi</a>
+      <a href="{{ url_for('admin_antrenori') }}" class="admin-nav-item active">🥋 Antrenori</a>
+      <a href="{{ url_for('admin_galerie') }}" class="admin-nav-item">📸 Galerie Foto</a>
+    </div>
+
+    <div class="grid-2" style="align-items: start; gap: 2.5rem;">
+      {% for t in antrenori %}
+      <div class="card card-red" style="border: 1px solid var(--border-gold);">
+        <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem;">
+          <img src="{{ t.image }}" alt="{{ t.name }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-gold);">
+          <div>
+            <span class="trainer-rank-badge" style="margin-bottom: 0.3rem;">🥋 {{ t.rank }}</span>
+            <h3 style="font-size: 1.8rem; line-height: 1.1;">{{ t.name }}</h3>
+            <p style="color: var(--red-ember); font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">{{ t.role }}</p>
+          </div>
+        </div>
+
+        <form method="POST" action="{{ url_for('admin_antrenori') }}" enctype="multipart/form-data">
+          <input type="hidden" name="id" value="{{ t.id }}">
+
+          <div class="form-group">
+            <label>Nume Antrenor</label>
+            <input type="text" name="name" class="form-control" value="{{ t.name }}" required>
+          </div>
+
+          <div class="form-group">
+            <label>Rol / Poziție</label>
+            <input type="text" name="role" class="form-control" value="{{ t.role }}" required>
+          </div>
+
+          <div class="form-group">
+            <label>Grad / Centură / Calificare</label>
+            <input type="text" name="rank" class="form-control" value="{{ t.rank }}" required>
+          </div>
+
+          <div class="form-group">
+            <label>Schimbă Poza de Profil (Upload)</label>
+            <input type="file" name="photo" class="form-control" accept="image/*">
+          </div>
+
+          <div class="form-group">
+            <label>Biografie & Filosofie</label>
+            <textarea name="bio" class="form-control" rows="4">{{ t.bio }}</textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Acreditări & Realizări (câte una pe rând)</label>
+            <textarea name="credentials" class="form-control" rows="4">{{ t.credentials|join('\n') }}</textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            💾 Salvează Datele pentru {{ t.name }}
+          </button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

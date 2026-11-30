@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 4rem;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">AR FIGHT ACADEMY CHAMPIONS</span>
+      <h1 class="section-title">Sportivi & Rezultate</h1>
+      <p class="section-subtitle">
+        Cei mai dedicați luptători ai clubului nostru. Prin disciplină de fier, antrenament riguros și respect, acești tineri reprezintă cu mândrie academia pe cele mai înalte trepte ale podiumului.
+      </p>
+    </div>
+
+    <!-- ATHLETES GRID -->
+    <div class="grid-2" style="margin-bottom: 4rem;">
+      {% for s in sportivi %}
+      <article class="athlete-card">
+        <div class="athlete-photo-wrap">
+          <img src="{{ s.image }}" alt="{{ s.name }} - AR FIGHT ACADEMY" loading="lazy">
+          {% if s.label %}
+          <div class="athlete-badge">{{ s.label }}</div>
+          {% endif %}
+        </div>
+
+        <div class="athlete-info">
+          <p class="athlete-category">{{ s.category }}</p>
+          <h2 class="athlete-name">{{ s.name }}</h2>
+
+          <h4 style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 0.8rem;">
+            🏆 Palmares & Performanțe:
+          </h4>
+          <ul class="athlete-medals">
+            {% for ach in s.achievements %}
+            <li>
+              <span class="medal-icon">🥇</span>
+              <span>{{ ach }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- BANNER: VREI SĂ DEVII CAMPION? -->
+    <div class="card card-red" style="padding: 3rem; text-align: center; border: 1px solid var(--border-gold); background: radial-gradient(circle at 50% 50%, rgba(219,31,45,0.15) 0%, rgba(18,18,18,0.95) 100%);">
+      <span class="section-eyebrow" style="color: var(--gold);">DEVINO PARTE DIN ECHIPĂ</span>
+      <h3 style="font-size: 2.6rem; margin-bottom: 1rem;">Următorul Campion Poți Fi Chiar Tu</h3>
+      <p style="max-width: 680px; margin: 0 auto 2rem auto; color: var(--text-smoke); font-size: 1.05rem;">
+        Indiferent dacă obiectivul tău este marea performanță competițională sau pur și simplu dezvoltarea unei voințe de neclintit și a unei condiții fizice de invidiat, antrenamentele noastre te vor ghida pas cu pas.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="{{ general.whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          💬 Înscrie-te pe WhatsApp
+        </a>
+        <a href="{{ url_for('contact') }}" class="btn btn-outline-white">
+          📍 Vezi Sala din Berceni
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

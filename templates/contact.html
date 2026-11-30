@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 4rem;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">HAIDE LA SALĂ</span>
+      <h1 class="section-title">Contact & Localizare</h1>
+      <p class="section-subtitle">
+        Suntem aici să răspundem la orice întrebare legată de înscrieri, echipament sau programul de antrenament. Te așteptăm pe saltea!
+      </p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- DETAILS CARD -->
+      <div class="contact-card">
+        <div class="contact-highlight">
+          <span class="section-eyebrow" style="margin-bottom: 0.5rem;">ÎNSCRIERI RAPIDE PRIN WHATSAPP</span>
+          <h3 style="color: var(--text-bone);">Mesaj cu textul <span class="text-gold">KEMPO</span></h3>
+          <p style="color: var(--text-smoke); margin-bottom: 1.5rem; font-size: 0.95rem;">
+            Trimite mesajul <strong>KEMPO</strong> la numărul <strong>{{ general.phone_display }}</strong> sau apasă direct pe butonul de mai jos pentru a primi detaliile grupelor și a programa un prim antrenament gratuit.
+          </p>
+          <a href="{{ general.whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="width: 100%;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.146-.525-1.424-.585-2.348-2.029-2.42-2.124-.07-.096-.582-.774-.582-1.478 0-.703.366-1.05.496-1.194.13-.144.283-.18.377-.18.094 0 .188.001.27.005.088.004.205-.033.32.244.12.288.406 1.01.442 1.082.035.072.06.156.012.252-.047.096-.07.156-.14.24-.07.084-.148.188-.21.252-.07.072-.144.15-.062.29.082.144.366.604.786.977.54.481.996.63 1.138.702.142.072.226.06.31-.036.084-.096.36-419.456-.563.096-.144.192-.12.324-.072.13.048.837.395.98.467.144.072.24.108.276.168.036.06.036.348-.108.753z"/>
+            </svg>
+            Deschide Conversația pe WhatsApp
+          </a>
+        </div>
+
+        <div class="contact-methods">
+          <div class="contact-method-row">
+            <div class="contact-method-icon">📞</div>
+            <div class="contact-method-text">
+              <h5>Telefon Direct</h5>
+              <p><a href="tel:{{ general.phone }}" class="text-gold">{{ general.phone_display }}</a></p>
+            </div>
+          </div>
+
+          <div class="contact-method-row">
+            <div class="contact-method-icon">📍</div>
+            <div class="contact-method-text">
+              <h5>Adresă Sală</h5>
+              <p>{{ general.address }}</p>
+            </div>
+          </div>
+
+          <div class="contact-method-row">
+            <div class="contact-method-icon">🕒</div>
+            <div class="contact-method-text">
+              <h5>Program Săptămânal</h5>
+              <p style="font-size: 0.95rem; font-weight: 500; color: var(--text-smoke);">
+                <strong style="color: var(--text-bone);">{{ general.schedule_days }}:</strong><br>
+                • {{ general.schedule_kids }}<br>
+                • {{ general.schedule_adults }}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); margin-bottom: 1rem;">
+          Rețele Sociale Oficiale:
+        </h4>
+        <div class="social-links-grid">
+          <a href="{{ general.tiktok_url }}" target="_blank" rel="noopener" class="social-button">
+            <span class="icon">🎵</span>
+            <span class="label">TikTok</span>
+          </a>
+          <a href="{{ general.facebook_url }}" target="_blank" rel="noopener" class="social-button">
+            <span class="icon">📘</span>
+            <span class="label">Facebook</span>
+          </a>
+          <a href="{{ general.instagram_url }}" target="_blank" rel="noopener" class="social-button">
+            <span class="icon">📷</span>
+            <span class="label">Instagram</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- MAP CONTAINER -->
+      <div class="map-container">
+        <!-- Interactive OpenStreetMap / Google Map embed for Bulevardul 1 Mai 63A, Berceni -->
+        <iframe 
+          title="Locatie AR FIGHT ACADEMY"
+          src="https://maps.google.com/maps?q=Bulevardul%201%20Mai%2063A%2C%20077020%20Berceni%2C%20Romania&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          loading="lazy" 
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

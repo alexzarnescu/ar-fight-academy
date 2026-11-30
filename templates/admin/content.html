@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 3rem;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <div>
+        <span class="admin-badge">Panou de Administrare</span>
+        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Editare Conținut & Contact</h1>
+      </div>
+      <div>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-white btn-sm">← Înapoi la Dashboard</a>
+      </div>
+    </div>
+
+    <!-- ADMIN SUBNAV -->
+    <div class="admin-nav" style="margin-bottom: 2.5rem;">
+      <a href="{{ url_for('admin_dashboard') }}" class="admin-nav-item">📊 Prezentare Generală</a>
+      <a href="{{ url_for('admin_continut') }}" class="admin-nav-item active">📝 Conținut & Contact</a>
+      <a href="{{ url_for('admin_sportivi') }}" class="admin-nav-item">🥊 Sportivi</a>
+      <a href="{{ url_for('admin_antrenori') }}" class="admin-nav-item">🥋 Antrenori</a>
+      <a href="{{ url_for('admin_galerie') }}" class="admin-nav-item">📸 Galerie Foto</a>
+    </div>
+
+    <form method="POST" action="{{ url_for('admin_continut') }}">
+      <div class="grid-2" style="align-items: start; gap: 2.5rem;">
+        
+        <!-- CONTACT & LOCATION -->
+        <div class="card">
+          <h3 style="font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--gold);">📞 Date de Contact & Program</h3>
+
+          <div class="form-group">
+            <label for="phone">Număr Telefon (Format apel direct)</label>
+            <input type="text" id="phone" name="phone" class="form-control" value="{{ data.general.phone }}" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone_display">Număr Telefon (Afișaj cu spații)</label>
+            <input type="text" id="phone_display" name="phone_display" class="form-control" value="{{ data.general.phone_display }}" required>
+          </div>
+
+          <div class="form-group">
+            <label for="whatsapp_url">Link WhatsApp</label>
+            <input type="text" id="whatsapp_url" name="whatsapp_url" class="form-control" value="{{ data.general.whatsapp_url }}" required>
+          </div>
+
+          <div class="form-group">
+            <label for="address">Adresă Sală / Dojo</label>
+            <input type="text" id="address" name="address" class="form-control" value="{{ data.general.address }}" required>
+          </div>
+
+          <div class="form-group">
+            <label for="schedule_days">Zile Antrenament</label>
+            <input type="text" id="schedule_days" name="schedule_days" class="form-control" value="{{ data.general.schedule_days }}">
+          </div>
+
+          <div class="form-group">
+            <label for="schedule_kids">Program Copii</label>
+            <input type="text" id="schedule_kids" name="schedule_kids" class="form-control" value="{{ data.general.schedule_kids }}">
+          </div>
+
+          <div class="form-group">
+            <label for="schedule_adults">Program Adulți / Avansați</label>
+            <input type="text" id="schedule_adults" name="schedule_adults" class="form-control" value="{{ data.general.schedule_adults }}">
+          </div>
+
+          <div class="form-group">
+            <label for="motto">Motto Club</label>
+            <input type="text" id="motto" name="motto" class="form-control" value="{{ data.general.motto }}">
+          </div>
+        </div>
+
+        <!-- SOCIAL LINKS & MISSION TEXTS -->
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+          
+          <!-- SOCIAL LINKS -->
+          <div class="card">
+            <h3 style="font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--red-ember);">🔗 Rețele Sociale</h3>
+
+            <div class="form-group">
+              <label for="facebook_url">Link Pagina Facebook</label>
+              <input type="url" id="facebook_url" name="facebook_url" class="form-control" value="{{ data.general.facebook_url }}">
+            </div>
+
+            <div class="form-group">
+              <label for="instagram_url">Link Pagina Instagram</label>
+              <input type="url" id="instagram_url" name="instagram_url" class="form-control" value="{{ data.general.instagram_url }}">
+            </div>
+
+            <div class="form-group">
+              <label for="tiktok_url">Link Cont TikTok</label>
+              <input type="url" id="tiktok_url" name="tiktok_url" class="form-control" value="{{ data.general.tiktok_url }}">
+            </div>
+          </div>
+
+          <!-- HOMEPAGE TEXTS -->
+          <div class="card">
+            <h3 style="font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--gold);">🥋 Texte Pagina Principală (Acasă)</h3>
+
+            <div class="form-group">
+              <label for="hero_title">Titlu Hero (Principal)</label>
+              <input type="text" id="hero_title" name="hero_title" class="form-control" value="{{ data.acasa.hero_title }}">
+            </div>
+
+            <div class="form-group">
+              <label for="hero_subtitle">Subtitlu Hero</label>
+              <textarea id="hero_subtitle" name="hero_subtitle" class="form-control" rows="2">{{ data.acasa.hero_subtitle }}</textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="mission_title">Titlu Misiune</label>
+              <input type="text" id="mission_title" name="mission_title" class="form-control" value="{{ data.acasa.mission_title }}">
+            </div>
+
+            <div class="form-group">
+              <label for="mission_subtitle">Subtitlu Misiune</label>
+              <input type="text" id="mission_subtitle" name="mission_subtitle" class="form-control" value="{{ data.acasa.mission_subtitle }}">
+            </div>
+
+            <div class="form-group">
+              <label for="mission_p1">Misiune - Paragraf 1</label>
+              <textarea id="mission_p1" name="mission_p1" class="form-control" rows="3">{{ data.acasa.mission_p1 }}</textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="mission_p2">Misiune - Paragraf 2</label>
+              <textarea id="mission_p2" name="mission_p2" class="form-control" rows="3">{{ data.acasa.mission_p2 }}</textarea>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div style="margin-top: 2.5rem; text-align: right;">
+        <button type="submit" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1rem;">
+          💾 Salvează Toate Modificările
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

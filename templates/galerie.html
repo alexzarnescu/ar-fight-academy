@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 4rem;">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">MOMENTE DIN DOJO & COMPETIȚII</span>
+      <h1 class="section-title">Galerie Foto AR FIGHT</h1>
+      <p class="section-subtitle">
+        Imagini de la campionatele naționale și internaționale, gale, stagii de pregătire și antrenamentele zilnice ale luptătorilor noștri.
+      </p>
+
+      {% if logged_in %}
+      <div style="margin-top: 1.5rem;">
+        <a href="{{ url_for('admin_galerie') }}" class="btn btn-primary btn-sm">
+          📸 Administrează Albumele & Încarcă Poze
+        </a>
+      </div>
+      {% endif %}
+    </div>
+
+    <!-- ALBUM FILTER TABS -->
+    {% if albums %}
+    <div class="album-filter-tabs">
+      <button class="filter-tab active" data-album="all">Toate Fotografiile</button>
+      {% for a in albums %}
+      <button class="filter-tab" data-album="{{ a.id }}">
+        {{ a.title }} ({{ a.photos|length }})
+      </button>
+      {% endfor %}
+    </div>
+
+    <!-- PHOTOS GRID -->
+    <div class="gallery-grid" id="gallery-container">
+      {% for a in albums %}
+        {% for p in a.photos %}
+        <div class="gallery-item" data-album="{{ a.id }}" data-full-src="{{ p.url }}" data-caption="{{ p.caption }} ({{ a.title }})">
+          <img src="{{ p.url }}" alt="{{ p.caption }}" loading="lazy">
+          <div class="gallery-overlay">
+            <span class="album-tag">{{ a.title }} · {{ a.date }}</span>
+            <p class="caption">{{ p.caption }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="card" style="text-align: center; padding: 4rem;">
+      <p style="color: var(--text-smoke); font-size: 1.1rem; margin-bottom: 1.5rem;">
+        Momentan nu au fost create albume foto.
+      </p>
+      {% if logged_in %}
+      <a href="{{ url_for('admin_galerie') }}" class="btn btn-primary">
+        Creează Primul Album
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- LIGHTBOX MODAL -->
+<div id="lightbox-modal" class="lightbox-modal" aria-hidden="true" role="dialog">
+  <button class="lightbox-close" aria-label="Închide">&times;</button>
+  <button class="lightbox-nav lightbox-prev" aria-label="Anterioara">&#10094;</button>
+  <button class="lightbox-nav lightbox-next" aria-label="Următoarea">&#10095;</button>
+  
+  <div class="lightbox-content">
+    <img id="lightbox-img" src="" alt="Vizualizare fotografie">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+</div>
+{% endblock %}

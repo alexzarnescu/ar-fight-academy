@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">
+          <span>🥋 Kempo · Box · Condiționare Fizică</span>
+        </div>
+        <h1 class="hero-title">
+          {{ acasa.hero_title }}
+        </h1>
+        <p class="hero-desc">
+          {{ acasa.hero_subtitle }}
+        </p>
+        <div class="hero-actions">
+          <a href="{{ general.whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-primary">
+            <span>🔥 Înscrie-te la un Antrenament</span>
+          </a>
+          <a href="{{ url_for('contact') }}" class="btn btn-outline-gold">
+            <span>📍 Vezi Locația & Orar</span>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <h4>100%</h4>
+            <p>Dedicare & Disciplină</p>
+          </div>
+          <div class="hero-stat-item">
+            <h4>1 Dan</h4>
+            <p>Sensei Certificat</p>
+          </div>
+          <div class="hero-stat-item">
+            <h4>Copii & Adulți</h4>
+            <p>Grupe Specializate</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-image-frame">
+          <img src="{{ url_for('static', filename='img/arfight-hero.png') }}" alt="AR FIGHT ACADEMY Kempo antrenamente" loading="lazy">
+        </div>
+        <div class="hero-badge-float">
+          <p class="label">AR FIGHT ACADEMY</p>
+          <p class="val">BERCENI · BUCUREȘTI</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISIUNE & FILOSOFIE -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">VALORI & FILOSOFIE</span>
+      <h2 class="section-title">{{ acasa.mission_title }}</h2>
+      <p class="section-subtitle">{{ acasa.mission_subtitle }}</p>
+    </div>
+
+    <div class="grid-2" style="align-items: center; margin-bottom: 3.5rem;">
+      <div class="card card-red" style="padding: 2.8rem;">
+        <div class="card-icon">🥋</div>
+        <h3 style="font-size: 1.8rem; margin-bottom: 1.2rem; color: var(--gold);">Formăm Caractere Puternice</h3>
+        <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.2rem;">
+          {{ acasa.mission_p1 }}
+        </p>
+        <p style="font-size: 1.05rem; line-height: 1.8;">
+          {{ acasa.mission_p2 }}
+        </p>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+        <div class="card" style="border-left: 4px solid var(--red-blood);">
+          <h4 style="font-size: 1.4rem; color: var(--text-bone); margin-bottom: 0.5rem;">Respingem Violența</h4>
+          <p>Un adevărat luptător de Kempo știe că cea mai mare victorie este să eviți un conflict fizic. Artele marțiale oferă calmul și siguranța necesare pentru a dezamorsa orice agresiune.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--gold);">
+          <h4 style="font-size: 1.4rem; color: var(--text-bone); margin-bottom: 0.5rem;">Structură & Disciplină pentru Copii</h4>
+          <p>De la salutul de la intrarea pe saltea, până la respectarea comenzilor antrenorului și sprijinirea colegilor de echipă, copiii deprind o conduită exemplară ce se răsfrânge și în viața de zi cu zi.</p>
+        </div>
+        <div class="card" style="border-left: 4px solid var(--red-ember);">
+          <h4 style="font-size: 1.4rem; color: var(--text-bone); margin-bottom: 0.5rem;">Antrenamente Adaptate Nivelului</h4>
+          <p>Fiecare sportiv evoluează în ritmul său. Încurajăm progresul individual, fără grabă și fără riscuri inutile de accidentare, sub atenta supraveghere a celor doi antrenori.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICII PENTRU COPII -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">DE CE KEMPO PENTRU COPII?</span>
+      <h2 class="section-title">Beneficii Reale pentru Cei Mici</h2>
+      <p class="section-subtitle">O investiție de lungă durată în sănătatea fizică, echilibrul mental și încrederea copilului tău.</p>
+    </div>
+
+    <div class="grid-4">
+      {% for b in acasa.benefits_kids %}
+      <div class="card">
+        <div class="card-icon card-icon-gold">
+          {% if b.icon == 'shield' %}🛡️
+          {% elif b.icon == 'heart' %}❤️
+          {% elif b.icon == 'activity' %}⚡
+          {% else %}🎯{% endif %}
+        </div>
+        <h3 style="font-size: 1.35rem;">{{ b.title }}</h3>
+        <p>{{ b.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICII PENTRU ADULTI & CONDITIE FIZICA -->
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">ANTRENAMENTE PENTRU ADULȚI</span>
+      <h2 class="section-title">Forță, Autoapărare & Anduranță</h2>
+      <p class="section-subtitle">Nu ești niciodată prea în vârstă pentru a începe. Programe intense de Kempo, kickbox și pregătire fizică atletică.</p>
+    </div>
+
+    <div class="grid-3">
+      {% for b in acasa.benefits_adults %}
+      <div class="card card-red">
+        <div class="card-icon">
+          {% if b.icon == 'target' %}🥊
+          {% elif b.icon == 'shield' %}🥋
+          {% else %}🔥{% endif %}
+        </div>
+        <h3 style="font-size: 1.45rem;">{{ b.title }}</h3>
+        <p>{{ b.desc }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT SPORTIVI & ANTRENORI -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-eyebrow">PERFORMANȚĂ & DEDICARE</span>
+      <h2 class="section-title">Sportivi & Antrenori</h2>
+      <p class="section-subtitle">Munca asiduă din dojo dă roade pe podiumurile naționale și europene.</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 3.5rem;">
+      <!-- Antrenori preview card -->
+      <div class="card" style="border: 1px solid var(--border-gold); padding: 2.5rem; display: flex; flex-direction: column;">
+        <span class="section-eyebrow" style="margin-bottom: 0.5rem;">ECHIPA TEHNICĂ</span>
+        <h3 style="font-size: 2rem; margin-bottom: 1rem;">Sensei Andrei Răzvan & Sensei Crina Bianca</h3>
+        <p style="margin-bottom: 1.5rem; flex: 1;">
+          Împreună combină rigurozitatea tehnică a stilului Kempo cu metodologii moderne de pregătire fizică atletică, creând un cadru de antrenament stimulant și sigur pentru fiecare membru.
+        </p>
+        <a href="{{ url_for('antrenori') }}" class="btn btn-outline-gold" style="align-self: flex-start;">
+          Vezi Profilul Antrenorilor →
+        </a>
+      </div>
+
+      <!-- Sportivi preview card -->
+      <div class="card" style="border: 1px solid var(--border-red); padding: 2.5rem; display: flex; flex-direction: column;">
+        <span class="section-eyebrow" style="margin-bottom: 0.5rem; color: var(--red-ember);">CAMPIONI AR FIGHT</span>
+        <h3 style="font-size: 2rem; margin-bottom: 1rem;">Rezultate de Top în Competiții</h3>
+        <p style="margin-bottom: 1.5rem; flex: 1;">
+          Descoperă sportivii clubului care duc numele AR FIGHT ACADEMY pe primele trepte ale podiumului la Cupele Europene și Campionatele Naționale de Kempo și K1.
+        </p>
+        <a href="{{ url_for('sportivi') }}" class="btn btn-primary" style="align-self: flex-start;">
+          Vezi Sportivii & Medaliile →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL BANNER -->
+<section class="section" style="background: linear-gradient(135deg, rgba(219,31,45,0.2) 0%, rgba(8,8,8,0.95) 100%); border-top: 1px solid var(--border-red);">
+  <div class="container" style="text-align: center; max-width: 850px;">
+    <h2 style="font-size: 3.2rem; margin-bottom: 1rem;">PRIMUL PAS SPRE DISCIPLINĂ ȘI FORȚĂ</h2>
+    <p style="font-size: 1.15rem; color: var(--text-smoke); line-height: 1.8; margin-bottom: 2.5rem;">
+      Vino cu copilul tău sau încearcă un antrenament pentru tine la sala noastră din Berceni. Primul antrenament este dedicat cunoașterii dojo-ului și acomodării!
+    </p>
+    <div style="display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;">
+      <a href="{{ general.whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 1rem; padding: 1rem 2.2rem;">
+        💬 Trimite KEMPO pe WhatsApp
+      </a>
+      <a href="tel:{{ general.phone }}" class="btn btn-outline-white" style="font-size: 1rem; padding: 1rem 2.2rem;">
+        📞 Apelează {{ general.phone_display }}
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

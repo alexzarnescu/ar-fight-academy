@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 3rem;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <span class="admin-badge">Panou de Administrare</span>
+        <h1 style="font-size: 2.8rem; margin-top: 0.5rem;">Gestionare AR FIGHT ACADEMY</h1>
+      </div>
+      <div>
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-outline-white btn-sm">
+          Deconectare
+        </a>
+      </div>
+    </div>
+
+    <!-- ADMIN SUBNAV -->
+    <div class="admin-nav" style="margin-bottom: 3rem;">
+      <a href="{{ url_for('admin_dashboard') }}" class="admin-nav-item active">📊 Prezentare Generală</a>
+      <a href="{{ url_for('admin_continut') }}" class="admin-nav-item">📝 Conținut & Contact</a>
+      <a href="{{ url_for('admin_sportivi') }}" class="admin-nav-item">🥊 Sportivi</a>
+      <a href="{{ url_for('admin_antrenori') }}" class="admin-nav-item">🥋 Antrenori</a>
+      <a href="{{ url_for('admin_galerie') }}" class="admin-nav-item">📸 Galerie Foto</a>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="grid-4" style="margin-bottom: 3.5rem;">
+      <div class="card" style="border-left: 4px solid var(--red-blood);">
+        <p style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--gold); letter-spacing: 1.5px;">Sportivi Înregistrați</p>
+        <h3 style="font-size: 3rem; margin-top: 0.5rem; color: var(--text-bone);">{{ stats.athletes_count }}</h3>
+        <a href="{{ url_for('admin_sportivi') }}" style="color: var(--red-ember); font-size: 0.82rem; font-weight: 700; display: inline-block; margin-top: 0.5rem;">Gestionează Sportivii →</a>
+      </div>
+
+      <div class="card" style="border-left: 4px solid var(--gold);">
+        <p style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--gold); letter-spacing: 1.5px;">Antrenori & Sensei</p>
+        <h3 style="font-size: 3rem; margin-top: 0.5rem; color: var(--text-bone);">{{ stats.trainers_count }}</h3>
+        <a href="{{ url_for('admin_antrenori') }}" style="color: var(--gold); font-size: 0.82rem; font-weight: 700; display: inline-block; margin-top: 0.5rem;">Editează Antrenorii →</a>
+      </div>
+
+      <div class="card" style="border-left: 4px solid var(--red-ember);">
+        <p style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--gold); letter-spacing: 1.5px;">Albume Competiții</p>
+        <h3 style="font-size: 3rem; margin-top: 0.5rem; color: var(--text-bone);">{{ stats.albums_count }}</h3>
+        <a href="{{ url_for('admin_galerie') }}" style="color: var(--red-ember); font-size: 0.82rem; font-weight: 700; display: inline-block; margin-top: 0.5rem;">Vezi Albumele →</a>
+      </div>
+
+      <div class="card" style="border-left: 4px solid #25D366;">
+        <p style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--gold); letter-spacing: 1.5px;">Fotografii Încărcate</p>
+        <h3 style="font-size: 3rem; margin-top: 0.5rem; color: var(--text-bone);">{{ stats.photos_count }}</h3>
+        <a href="{{ url_for('admin_galerie') }}" style="color: #25D366; font-size: 0.82rem; font-weight: 700; display: inline-block; margin-top: 0.5rem;">Încarcă Poze Noi →</a>
+      </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size: 1.6rem; margin-bottom: 1rem; color: var(--gold);">Acțiuni Rapide</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+          <a href="{{ url_for('admin_galerie') }}" class="btn btn-primary" style="justify-content: flex-start;">
+            📸 Încarcă Fotografii de la o Competiție Nouă
+          </a>
+          <a href="{{ url_for('admin_sportivi') }}" class="btn btn-outline-gold" style="justify-content: flex-start;">
+            🥊 Adaugă un Sportiv / Campion Nou
+          </a>
+          <a href="{{ url_for('admin_continut') }}" class="btn btn-outline-white" style="justify-content: flex-start;">
+            📝 Actualizează Numărul de Telefon, Orarul sau Adresa
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 1.6rem; margin-bottom: 1rem; color: var(--text-bone);">Date de Contact Curente</h3>
+        <p style="margin-bottom: 0.6rem;"><strong>Telefon:</strong> {{ general.phone_display }}</p>
+        <p style="margin-bottom: 0.6rem;"><strong>Adresă:</strong> {{ general.address }}</p>
+        <p style="margin-bottom: 0.6rem;"><strong>Program:</strong> {{ general.schedule_days }}</p>
+        <p style="margin-bottom: 1.2rem;"><strong>Motto:</strong> „{{ general.motto }}”</p>
+        <a href="{{ url_for('admin_continut') }}" class="btn btn-outline-gold btn-sm">Editează aceste informații</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

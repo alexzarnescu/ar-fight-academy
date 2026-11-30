@@ -1,0 +1,163 @@
+{
+  "general": {
+    "brand_name": "AR FIGHT ACADEMY",
+    "brand_tagline": "Kempo, Box & Pregătire Fizică",
+    "motto": "Construim caractere puternice, nu doar campioni pe saltea.",
+    "phone": "0770956978",
+    "phone_display": "0770 956 978",
+    "whatsapp_url": "https://wa.me/40770956978?text=KEMPO",
+    "whatsapp_text": "Trimite mesajul KEMPO la 0770 956 978 sau apasă pe buton pentru a programa un prim antrenament gratuit.",
+    "address": "Bulevardul 1 Mai 63A, 077020 Berceni, Romania",
+    "facebook_url": "https://www.facebook.com/andrey.sinsila",
+    "instagram_url": "https://www.instagram.com/andre1rzv?dmpr=MWZvNHpseTB5NWlhNw==",
+    "tiktok_url": "https://www.tiktok.com/@arfightacademy?_r=1&_t=ZN-9BjaaujPbIU",
+    "schedule_days": "Luni, Miercuri, Vineri",
+    "schedule_kids": "18:30 - 19:45 (Grupa Copii & Începători)",
+    "schedule_adults": "19:45 - 21:00 (Grupa Avansați & Adulți)"
+  },
+  "acasa": {
+    "hero_title": "FORȚĂ. DISCIPLINĂ. CARACTER.",
+    "hero_subtitle": "Academia de Kempo dedicată copiilor și adulților. Transformăm energia în disciplină, construim respect și formăm campioni atât pe saltea, cât și în viață.",
+    "mission_title": "Misiunea AR FIGHT ACADEMY",
+    "mission_subtitle": "Dincolo de sport: formarea unui om integru",
+    "mission_p1": "La AR FIGHT ACADEMY, antrenamentele de Kempo sunt fundamentate pe educație, respect și formarea caracterului. Kempo nu este despre violență, ci despre stăpânire de sine, structură mentală și încredere profundă în propriile forțe.",
+    "mission_p2": "Pentru copii, sala este locul unde energia este canalizată constructiv. Îi învățăm să fie politicoși, punctuali, să își respecte colegii și instructorii și să nu renunțe niciodată în fața unui obstacol. Pentru adulți, oferim un refugiu dinamic de deconectare, tonifiere și învățare a autoapărării eficiente.",
+    "benefits_kids": [
+      {
+        "icon": "shield",
+        "title": "Disciplină & Structură",
+        "desc": "Copiii învață importanța rutinei, a ascultării active și a respectării regulilor, transferând această atitudine la școală și acasă."
+      },
+      {
+        "icon": "heart",
+        "title": "Încredere & Anti-Bullying",
+        "desc": "Cunoscându-și capacitățile fizice, copiii capătă o postură demnă și calm interior, prevenind intimidarea fără a recurge la agresiune."
+      },
+      {
+        "icon": "activity",
+        "title": "Dezvoltare Motrică & Postură",
+        "desc": "Kempo implică toate grupele musculare: îmbunătățește flexibilitatea, echilibrul, viteza de reacție și coordonarea corporală."
+      },
+      {
+        "icon": "zap",
+        "title": "Gestionarea Emoțiilor",
+        "desc": "Învață să depășească frica, să gestioneze presiunea și să transforme frustrarea sau eșecul temporar în motivație."
+      }
+    ],
+    "benefits_adults": [
+      {
+        "icon": "target",
+        "title": "Pregătire Fizică Completă",
+        "desc": "Arde calorii intense, sporește anduranța cardiovasculară și crește forța explozivă prin tehnici de Kempo și box."
+      },
+      {
+        "icon": "shield",
+        "title": "Autoapărare Practică",
+        "desc": "Tehnici reale de autoapărare din picioare și la sol, testate pentru a face față oricărei situații neprevăzute."
+      },
+      {
+        "icon": "smile",
+        "title": "Eliberare de Stres",
+        "desc": "Descătușarea completă a tensiunii acumulate la birou, recăpătând tonusul, energia pozitivă și claritatea mentală."
+      }
+    ]
+  },
+  "sportivi": [
+    {
+      "id": 1,
+      "name": "Stănciulescu Sergiu",
+      "label": "Sportivul Anului 2026",
+      "category": "Full-Kempo & K1",
+      "image": "/static/img/arfight-hero.png",
+      "achievements": [
+        "Campion al Cupei Europene din Oradea la proba Full-Kempo",
+        "Vice-campion la proba K1",
+        "Multiplu medaliat în competiții naționale de contact"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Tudor Adrian",
+      "label": "Sportivul Anului 2026",
+      "category": "Kempo Competitiv",
+      "image": "/static/img/arfight-hero.png",
+      "achievements": [
+        "Triplu campion al Cupei Europene din Oradea",
+        "Medalie de aur la Cupa României de Kempo",
+        "Parcurs invincibil în turneele de calificare pentru juniori"
+      ]
+    }
+  ],
+  "antrenori": [
+    {
+      "id": 1,
+      "name": "Sensei Andrei Răzvan",
+      "role": "Instructor Principal Kempo & Fondator",
+      "rank": "Centură Neagră 1 Dan Kempo",
+      "image": "/static/img/arfight-hero.png",
+      "bio": "Fondator și sufletul AR FIGHT ACADEMY, Sensei Andrei Răzvan este dedicat trup și suflet educării noilor generații prin artele marțiale. Cu o experiență vastă în Kempo și sporturi de contact, abordează fiecare antrenament cu răbdare, rigurozitate și pasiune contagioasă, ajutând fiecare sportiv să-și descopere potențialul maxim.",
+      "credentials": [
+        "Centură Neagră 1 Dan Kempo",
+        "Multiplu medaliat în competiții naționale și internaționale",
+        "Specializat în pedagogia sportivă pentru copii și adolescenți",
+        "Peste 10 ani de experiență în pregătirea luptătorilor de performanță"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Sensei Crina Bianca",
+      "role": "Sensei & Preparator Fizic",
+      "rank": "Antrenor Fitness & Condiționare",
+      "image": "/static/img/arfight-hero.png",
+      "bio": "Specialistă în pregătire fizică atletică și dezvoltare armonioasă, Sensei Crina Bianca asigură baza motorie și anduranța luptătorilor AR FIGHT ACADEMY. Programele sale îmbină mobilitatea, forța explozivă și prevenția accidentărilor, oferind copiilor un corp puternic și sănătos.",
+      "credentials": [
+        "Antrenor fitness și pregătire fizică internațională",
+        "Specializare în dezvoltarea motricității la copii și juniori",
+        "Coordonator programe de condiționare și mobilitate",
+        "Promotor al unui stil de viață activ și echilibrat"
+      ]
+    }
+  ],
+  "albums": [
+    {
+      "id": "cupa-europeana-oradea",
+      "title": "Cupa Europeană din Oradea",
+      "date": "Ediția 2024",
+      "description": "Rezultate spectaculoase și podiumuri cucerite de sportivii AR FIGHT ACADEMY la probele de Full-Kempo și K1.",
+      "photos": [
+        {
+          "url": "/static/img/arfight-hero.png",
+          "caption": "Echipa AR FIGHT ACADEMY pe podium la Cupa Europeană"
+        },
+        {
+          "url": "/static/img/arfight-hero.png",
+          "caption": "Sergiu Stănciulescu cu medalia de aur la Full-Kempo"
+        },
+        {
+          "url": "/static/img/arfight-hero.png",
+          "caption": "Adrian Tudor - festivitatea de premiere la Cupa Europeană"
+        }
+      ]
+    },
+    {
+      "id": "antrenamente-si-sala",
+      "title": "Atmosfera de la Sală & Spirit de Echipă",
+      "date": "Antrenamente Curente",
+      "description": "Momente de concentrare, prietenie și transpirație la dojo-ul din Berceni.",
+      "photos": [
+        {
+          "url": "/static/img/arfight-hero.png",
+          "caption": "Încălzire și exerciții motrice pentru grupa de copii"
+        },
+        {
+          "url": "/static/img/arfight-hero.png",
+          "caption": "Exersarea tehnicilor de brațe și deplasare în ring"
+        },
+        {
+          "url": "/static/img/arfight-hero.png",
+          "caption": "Respectul la finalul fiecărui meci de sparring"
+        }
+      ]
+    }
+  ]
+}

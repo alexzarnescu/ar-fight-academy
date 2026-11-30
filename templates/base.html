@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title }} - {{ general.brand_name }} | Kempo, Box & Pregătire Fizică</title>
+  <meta name="description" content="AR FIGHT ACADEMY - Antrenamente de Kempo, pregătire fizică și box pentru copii și adulți în Berceni. Disciplină, respect și formare de campioni.">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="{{ url_for('index') }}" class="brand-logo">
+        <div class="brand-badge">AR</div>
+        <div class="brand-text">
+          <span class="brand-title">{{ general.brand_name }}</span>
+          <span class="brand-subtitle">{{ general.brand_tagline }}</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li class="nav-item {% if request.path == '/' %}active{% endif %}">
+          <a href="{{ url_for('index') }}">Acasă</a>
+        </li>
+        <li class="nav-item {% if request.path == '/sportivi' %}active{% endif %}">
+          <a href="{{ url_for('sportivi') }}">Sportivi</a>
+        </li>
+        <li class="nav-item {% if request.path == '/antrenori' %}active{% endif %}">
+          <a href="{{ url_for('antrenori') }}">Antrenori</a>
+        </li>
+        <li class="nav-item {% if request.path.startswith('/galerie') %}active{% endif %}">
+          <a href="{{ url_for('galerie') }}">Galerie</a>
+        </li>
+        <li class="nav-item {% if request.path == '/contact' %}active{% endif %}">
+          <a href="{{ url_for('contact') }}">Contact</a>
+        </li>
+        {% if logged_in %}
+        <li class="nav-item">
+          <a href="{{ url_for('admin_dashboard') }}" style="color: var(--red-ember);">
+            <span class="admin-badge">Admin</span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+
+      <div class="nav-cta">
+        <a href="{{ general.whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.146-.525-1.424-.585-2.348-2.029-2.42-2.124-.07-.096-.582-.774-.582-1.478 0-.703.366-1.05.496-1.194.13-.144.283-.18.377-.18.094 0 .188.001.27.005.088.004.205-.033.32.244.12.288.406 1.01.442 1.082.035.072.06.156.012.252-.047.096-.07.156-.14.24-.07.084-.148.188-.21.252-.07.072-.144.15-.062.29.082.144.366.604.786.977.54.481.996.63 1.138.702.142.072.226.06.31-.036.084-.096.36-419.456-.563.096-.144.192-.12.324-.072.13.048.837.395.98.467.144.072.24.108.276.168.036.06.036.348-.108.753z"/>
+          </svg>
+          Mesaj KEMPO
+        </a>
+        <button class="btn-mobile-toggle" aria-label="Deschide Meniu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- FLASH NOTIFICATIONS -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- MAIN BODY -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <div class="brand-badge">AR</div>
+            <div class="brand-text">
+              <span class="brand-title">{{ general.brand_name }}</span>
+              <span class="brand-subtitle">{{ general.brand_tagline }}</span>
+            </div>
+          </div>
+          <p>{{ general.motto }}</p>
+          <p style="margin-top: 0.8rem; font-size: 0.8rem; color: var(--gold);">
+            📍 {{ general.address }}
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Navigare</h5>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('index') }}">Acasă</a></li>
+            <li><a href="{{ url_for('sportivi') }}">Sportivi & Rezultate</a></li>
+            <li><a href="{{ url_for('antrenori') }}">Antrenori & Sensei</a></li>
+            <li><a href="{{ url_for('galerie') }}">Galerie Foto</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact & Locație</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Program Sală</h5>
+          <ul class="footer-links" style="font-size: 0.85rem; color: var(--text-smoke);">
+            <li style="color: var(--gold); font-weight: 700;">{{ general.schedule_days }}</li>
+            <li>{{ general.schedule_kids }}</li>
+            <li>{{ general.schedule_adults }}</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Urmărește-ne</h5>
+          <ul class="footer-links">
+            <li>
+              <a href="{{ general.tiktok_url }}" target="_blank" rel="noopener">
+                TikTok: @arfightacademy
+              </a>
+            </li>
+            <li>
+              <a href="{{ general.facebook_url }}" target="_blank" rel="noopener">
+                Facebook: Andrei Sinsila
+              </a>
+            </li>
+            <li>
+              <a href="{{ general.instagram_url }}" target="_blank" rel="noopener">
+                Instagram: @andre1rzv
+              </a>
+            </li>
+            <li>
+              <a href="tel:{{ general.phone }}" style="color: var(--text-bone); font-weight: 700;">
+                📞 {{ general.phone_display }}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 {{ general.brand_name }}. Toate drepturile rezervate.</p>
+        <div>
+          {% if logged_in %}
+            <a href="{{ url_for('admin_dashboard') }}" style="color: var(--gold); margin-right: 1.2rem;">Panou Control</a>
+            <a href="{{ url_for('admin_logout') }}" style="color: var(--text-smoke);">Deconectare</a>
+          {% else %}
+            <a href="{{ url_for('admin_login') }}" style="color: var(--text-muted); font-size: 0.75rem;">Autentificare Admin</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING MOBILE CALL & WHATSAPP BAR -->
+  <div class="floating-mobile-bar">
+    <a href="tel:{{ general.phone }}" class="btn btn-outline-white" style="flex: 1; padding: 0.6rem;">
+      📞 Sună Acum
+    </a>
+    <a href="{{ general.whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="flex: 1.3; padding: 0.6rem;">
+      💬 WhatsApp KEMPO
+    </a>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

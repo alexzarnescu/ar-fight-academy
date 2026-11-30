@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="padding-top: 3rem;">
+  <div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+      <div>
+        <span class="admin-badge">Panou de Administrare</span>
+        <h1 style="font-size: 2.5rem; margin-top: 0.5rem;">Gestionare Sportivi & Campioni</h1>
+      </div>
+      <div>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-white btn-sm">← Înapoi la Dashboard</a>
+      </div>
+    </div>
+
+    <!-- ADMIN SUBNAV -->
+    <div class="admin-nav" style="margin-bottom: 2.5rem;">
+      <a href="{{ url_for('admin_dashboard') }}" class="admin-nav-item">📊 Prezentare Generală</a>
+      <a href="{{ url_for('admin_continut') }}" class="admin-nav-item">📝 Conținut & Contact</a>
+      <a href="{{ url_for('admin_sportivi') }}" class="admin-nav-item active">🥊 Sportivi</a>
+      <a href="{{ url_for('admin_antrenori') }}" class="admin-nav-item">🥋 Antrenori</a>
+      <a href="{{ url_for('admin_galerie') }}" class="admin-nav-item">📸 Galerie Foto</a>
+    </div>
+
+    <div class="grid-2" style="align-items: start; gap: 2.5rem;">
+      <!-- FORM TO ADD NEW ATHLETE -->
+      <div class="card card-red">
+        <h3 style="font-size: 1.6rem; margin-bottom: 1.2rem; color: var(--gold);">➕ Adaugă Sportiv Nou</h3>
+        
+        <form method="POST" action="{{ url_for('admin_sportivi') }}" enctype="multipart/form-data">
+          <input type="hidden" name="action" value="add">
+
+          <div class="form-group">
+            <label for="name">Nume & Prenume Sportiv</label>
+            <input type="text" id="name" name="name" class="form-control" placeholder="ex: Popescu Ionuț" required>
+          </div>
+
+          <div class="form-group">
+            <label for="label">Etichetă / Titlu Distincție</label>
+            <input type="text" id="label" name="label" class="form-control" placeholder="ex: Sportivul Anului 2026, Campion Național">
+          </div>
+
+          <div class="form-group">
+            <label for="category">Probă / Categorie</label>
+            <input type="text" id="category" name="category" class="form-control" placeholder="ex: Full-Kempo & K1, Juniori">
+          </div>
+
+          <div class="form-group">
+            <label for="photo">Fotografie Sportiv</label>
+            <input type="file" id="photo" name="photo" class="form-control" accept="image/*">
+            <small style="color: var(--text-smoke); font-size: 0.75rem; display: block; margin-top: 4px;">
+              Formate acceptate: JPG, PNG, WEBP. Dacă nu încarci o poză nouă, se va folosi imaginea implicită.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="achievements">Palmares & Realizări (câte una pe rând)</label>
+            <textarea id="achievements" name="achievements" class="form-control" rows="4" placeholder="Campion Cupa Europeană Oradea&#10;Medaliat cu Aur la Campionatul Național&#10;Vicecampion K1"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Salvează Sportivul
+          </button>
+        </form>
+      </div>
+
+      <!-- CURRENT ATHLETES LIST -->
+      <div>
+        <h3 style="font-size: 1.6rem; margin-bottom: 1.2rem; color: var(--text-bone);">Sportivi Existenți ({{ sportivi|length }})</h3>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          {% for s in sportivi %}
+          <div class="card" style="border: 1px solid var(--border-subtle); padding: 1.8rem;">
+            <div style="display: flex; gap: 1.2rem; align-items: flex-start;">
+              <img src="{{ s.image }}" alt="{{ s.name }}" style="width: 85px; height: 85px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); flex-shrink: 0;">
+              <div style="flex: 1;">
+                <span class="athlete-category" style="font-size: 0.7rem;">{{ s.category }}</span>
+                <h4 style="font-size: 1.4rem; color: var(--text-bone); margin-bottom: 0.2rem;">{{ s.name }}</h4>
+                {% if s.label %}
+                <span style="font-size: 0.72rem; color: var(--gold); font-weight: 700;">{{ s.label }}</span>
+                {% endif %}
+              </div>
+            </div>
+
+            <!-- EDIT FORM COLLAPSIBLE -->
+            <details style="margin-top: 1.2rem; border-top: 1px solid var(--border-subtle); padding-top: 1rem;">
+              <summary style="cursor: pointer; color: var(--gold); font-weight: 700; font-size: 0.85rem;">
+                ✏️ Editează Datele sau Înlocuiește Poza
+              </summary>
+
+              <form method="POST" action="{{ url_for('admin_sportivi') }}" enctype="multipart/form-data" style="margin-top: 1.2rem;">
+                <input type="hidden" name="action" value="edit">
+                <input type="hidden" name="id" value="{{ s.id }}">
+
+                <div class="form-group">
+                  <label>Nume Sportiv</label>
+                  <input type="text" name="name" class="form-control" value="{{ s.name }}" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Etichetă</label>
+                  <input type="text" name="label" class="form-control" value="{{ s.label }}">
+                </div>
+
+                <div class="form-group">
+                  <label>Categorie</label>
+                  <input type="text" name="category" class="form-control" value="{{ s.category }}">
+                </div>
+
+                <div class="form-group">
+                  <label>Schimbă Fotografia</label>
+                  <input type="file" name="photo" class="form-control" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                  <label>Palmares (câte o realizare pe rând)</label>
+                  <textarea name="achievements" class="form-control" rows="4">{{ s.achievements|join('\n') }}</textarea>
+                </div>
+
+                <button type="submit" class="btn btn-outline-gold btn-sm">
+                  Salvează Modificările
+                </button>
+              </form>
+            </details>
+
+            <form method="POST" action="{{ url_for('admin_sportivi') }}" style="margin-top: 1rem; text-align: right;" onsubmit="return confirm('Ești sigur că vrei să ștergi acest sportiv?');">
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="id" value="{{ s.id }}">
+              <button type="submit" class="btn btn-outline-white btn-sm" style="color: #ff5549; border-color: rgba(255,85,73,0.3);">
+                🗑️ Șterge Sportivul
+              </button>
+            </form>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

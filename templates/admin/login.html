@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section" style="min-height: 70vh; display: grid; place-items: center;">
+  <div class="container" style="max-width: 480px; width: 100%;">
+    <div class="card card-red" style="padding: 2.8rem; border: 1px solid var(--border-gold);">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <div class="brand-badge" style="margin: 0 auto 1.2rem auto; width: 56px; height: 56px; font-size: 1.6rem;">AR</div>
+        <h2 style="font-size: 2.2rem; margin-bottom: 0.4rem;">Autentificare Admin</h2>
+        <p style="color: var(--text-smoke); font-size: 0.9rem;">Acces dedicat pentru gestionarea academiei</p>
+      </div>
+
+      <form method="POST" action="{{ url_for('admin_login') }}">
+        <div class="form-group">
+          <label for="password">Parolă de Administrare</label>
+          <input type="password" id="password" name="password" class="form-control" placeholder="Introdu parola de acces..." required autofocus>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; padding: 0.9rem;">
+          Autentificare în Panou →
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
